@@ -44,6 +44,12 @@ uStepperSTM32.menu.upload_method.dfuMethod.upload.protocol=2
 uStepperSTM32.menu.upload_method.dfuMethod.upload.options=-g
 uStepperSTM32.menu.upload_method.dfuMethod.upload.tool=stm32CubeProg
 
+uStepperSTM32.menu.upload_method.hidMethod=HID Bootloader 2.2
+uStepperSTM32.menu.upload_method.hidMethod.upload.protocol=hid22
+uStepperSTM32.menu.upload_method.hidMethod.upload.tool=hid_upload
+uStepperSTM32.menu.upload_method.hidMethod.build.flash_offset=0x4000
+uStepperSTM32.menu.upload_method.hidMethod.build.bootloader_flags=-DBL_HID
+
 uStepperSTM32.menu.xserial.generic=Enabled (generic 'Serial')
 uStepperSTM32.menu.xserial.none=Enabled (no generic 'Serial')
 uStepperSTM32.menu.xserial.none.build.xSerial=-DHAL_UART_MODULE_ENABLED -DHWSERIAL_NONE
