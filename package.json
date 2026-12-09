@@ -12,6 +12,38 @@
         {
           "name": "uStepper STM32 Boards",
           "architecture": "stm32",
+          "version": "1.2.3",
+          "category": "Contributed",
+          "url": "https://github.com/uStepper/uStepperSTM32Hardware/releases/download/v1.2.3/uStepperSTM32Hardware-1.2.3.tar.bz2",
+          "archiveFileName": "uStepperSTM32Hardware-1.2.3.tar.bz2",
+          "checksum": "SHA-256:93952a63c94aa56faf8de1aaa75f616bb5a1c8308a06d03898654130965993f3",
+          "size": 4283211,
+          "boards": [
+            {
+              "name": "uStepper STM32 Boards"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "uStepperSTM32Boards",
+              "name": "xpack-arm-none-eabi-gcc",
+              "version": "10.3.1-2.3"
+            },
+            {
+              "packager": "uStepperSTM32Boards",
+              "name": "STM32Tools",
+              "version": "2.1.1"
+            },
+            {
+              "packager": "uStepperSTM32Boards",
+              "name": "CMSIS",
+              "version": "5.7.0"
+            }
+          ]
+        },
+        {
+          "name": "uStepper STM32 Boards",
+          "architecture": "stm32",
           "version": "1.2.2",
           "category": "Contributed",
           "url": "https://github.com/uStepper/uStepperSTM32Hardware/releases/download/v1.2.2/uStepperSTM32Hardware-1.2.2.tar.bz2",
