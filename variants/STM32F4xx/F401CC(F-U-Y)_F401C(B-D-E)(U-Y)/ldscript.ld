@@ -37,7 +37,10 @@ _Min_Stack_Size = 0x400;	/* required amount of stack */
 MEMORY
 {
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = LD_MAX_DATA_SIZE
-  FLASH    (rx)    : ORIGIN = 0x8000000 + LD_FLASH_OFFSET, LENGTH = LD_MAX_SIZE - LD_FLASH_OFFSET
+  /* The upper 128 KB sector 5 (0x08020000-0x0803FFFF) is reserved for the
+     uStepper S32 encoder calibration record; the application is limited to
+     sectors 0-4. */
+  FLASH    (rx)    : ORIGIN = 0x8000000 + LD_FLASH_OFFSET, LENGTH = LD_MAX_SIZE - LD_FLASH_OFFSET - 0x20000
 }
 
 /* Sections */

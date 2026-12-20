@@ -63,14 +63,22 @@ class ModbusRTUTemplate : public Modbus {
 		uint32_t eventSource() override {return address;}
 };
 
+// Detect a port baud rate when the port type provides baudRate() (e.g. ESP32,
+// ESP8266 or custom Stream implementations). Ports without baudRate() (e.g.
+// HardwareSerial on some cores) fall back to 9600 and the caller must call
+// setBaudrate()/setInterFrameTime() explicitly afterwards.
+template <typename T>
+static auto modbusPortBaudRate(T* p, int) -> decltype((uint32_t)p->baudRate()) {
+    return (uint32_t)p->baudRate();
+}
+template <typename T>
+static uint32_t modbusPortBaudRate(T*, long) {
+    return 9600;
+}
+
 template <class T>
 bool ModbusRTUTemplate::begin(T* port, int16_t txPin, bool direct) {
-    uint32_t baud = 0;
-    #if defined(ESP32) || defined(ESP8266) // baudRate() only available with ESP32+ESP8266
-    baud = port->baudRate();
-    #else
-    baud = 9600;
-    #endif
+    uint32_t baud = modbusPortBaudRate(port, 0);
 	setInterFrameTime(calculateMinimumInterFrameTime(baud));
 #if defined(MODBUSRTU_FLUSH_DELAY)
 	_t1 = charSendTime(baud);
