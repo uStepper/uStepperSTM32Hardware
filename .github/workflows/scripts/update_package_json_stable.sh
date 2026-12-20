@@ -27,9 +27,9 @@ jq --arg ver "$BASE_VERSION" \
       }) as $new
       | .packages[0].platforms =
           (
-            # behold alle stable (ingen dev), men drop evt. eksisterende samme version
+            # keep all stable entries (no dev), but drop an existing entry for this version
             ($stable | map(select(.version != $ver)))
-            # læg ny stable ind forrest
+            # insert the new stable entry first
             | [$new] + .
           )
     end
