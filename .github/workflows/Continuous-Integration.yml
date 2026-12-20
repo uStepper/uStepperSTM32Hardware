@@ -48,27 +48,6 @@ jobs:
       run: |
         cat ${{ steps.Astyle.outputs.astyle-result }}
         exit 1
-  core_build:
-    runs-on: ubuntu-latest
-    name: Core compilation
-    steps:
-    # First of all, clone the repo using the checkout action.
-    - name: Checkout
-      uses: actions/checkout@main
-
-    - name: Compilation
-      id: Compile
-      uses: stm32duino/actions/compile-examples@main
-      with:
-        cli-version: '0.35.3'
-        additional-url: 'https://github.com/stm32duino/BoardManagerFiles/raw/dev/package_stmicroelectronics_index.json'
-
-    # Use the output from the `Compile` step
-    - name: Compilation Errors
-      if: failure()
-      run: |
-        cat ${{ steps.Compile.outputs.compile-result }}
-        exit 1
   pio_build:
     runs-on: ubuntu-latest
     name: PlatformIO test

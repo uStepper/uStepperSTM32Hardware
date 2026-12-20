@@ -13,7 +13,7 @@ platformio platform install "https://github.com/platformio/platform-ststm32.git"
 FRAMEWORK_VERSION="$(python3 -c "import json, os; print(json.load(open(os.path.expanduser('~/.platformio/platforms/ststm32/platform.json')))['packages']['framework-arduinoststm32']['version'])")" || {
   exit 1
 }
-platformio pkg install --global --package "platformio/framework-arduinoststm32@${FRAMEWORK_VERSION}" || {
+platformio pkg install --global --tool "platformio/framework-arduinoststm32@${FRAMEWORK_VERSION}" || {
   exit 1
 }
 
