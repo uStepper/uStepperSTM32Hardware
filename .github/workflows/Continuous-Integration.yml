@@ -84,10 +84,11 @@ jobs:
         arduino-cli config init --overwrite --additional-urls "http://127.0.0.1:8000/package_index.json"
         arduino-cli core update-index
         arduino-cli core install "uStepperSTM32Boards:stm32@${BASE_VERSION}"
+        git clone --depth 1 https://github.com/uStepper/uStepperS32.git /tmp/uStepperS32
         mkdir -p /tmp/BareMinimum
         cat > /tmp/BareMinimum/BareMinimum.ino <<'INO'
         #include <Arduino.h>
         void setup() { Serial.begin(115200); }
         void loop() {}
         INO
-        arduino-cli compile --fqbn 'uStepperSTM32Boards:stm32:uStepperSTM32:pnum=USTEPPER_S32,upload_method=hidMethod,usb=CDCgen,xserial=generic' /tmp/BareMinimum
+        arduino-cli compile --library /tmp/uStepperS32 --fqbn 'uStepperSTM32Boards:stm32:uStepperSTM32:pnum=USTEPPER_S32,upload_method=hidMethod,usb=CDCgen,xserial=generic' /tmp/BareMinimum
