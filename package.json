@@ -12,12 +12,12 @@
         {
           "name": "uStepper STM32 Boards",
           "architecture": "stm32",
-          "version": "1.2.4-dev.19",
+          "version": "1.2.4",
           "category": "Contributed",
-          "url": "https://github.com/uStepper/uStepperSTM32Hardware/releases/download/v1.2.4-dev.19/uStepperSTM32Hardware-1.2.4-dev.19.tar.bz2",
-          "archiveFileName": "uStepperSTM32Hardware-1.2.4-dev.19.tar.bz2",
-          "checksum": "SHA-256:d4c26d9a153bf2a0cce3484d4846d37c30c718175eff7b465b4cf6077228811b",
-          "size": "4280327",
+          "url": "https://github.com/uStepper/uStepperSTM32Hardware/releases/download/v1.2.4/uStepperSTM32Hardware-1.2.4.tar.bz2",
+          "archiveFileName": "uStepperSTM32Hardware-1.2.4.tar.bz2",
+          "checksum": "SHA-256:8f2117f6f25422a3acd6983522855451d87effa0845d22675801e8c0431417c8",
+          "size": 4281155,
           "boards": [
             {
               "name": "uStepper STM32 Boards"
