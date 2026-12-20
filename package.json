@@ -16,8 +16,8 @@
           "category": "Contributed",
           "url": "https://github.com/uStepper/uStepperSTM32Hardware/releases/download/v1.2.4/uStepperSTM32Hardware-1.2.4.tar.bz2",
           "archiveFileName": "uStepperSTM32Hardware-1.2.4.tar.bz2",
-          "checksum": "SHA-256:8f2117f6f25422a3acd6983522855451d87effa0845d22675801e8c0431417c8",
-          "size": 4281155,
+          "checksum": "SHA-256:7ba73b6d52eff11de671956cbf51e2dd7b7fb66efd938987e39c6c130b705754",
+          "size": 4280318,
           "boards": [
             {
               "name": "uStepper STM32 Boards"
