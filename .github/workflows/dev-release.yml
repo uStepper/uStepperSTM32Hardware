@@ -3,6 +3,11 @@ name: Dev Release
 on:
   push:
     branches: [ develop ]
+    paths-ignore:
+      - '.github/**'
+      - 'CI/**'
+      - 'extras/**'
+      - '**.md'
 
 permissions:
   contents: write
