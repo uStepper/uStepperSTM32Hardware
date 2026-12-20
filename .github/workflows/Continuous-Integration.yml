@@ -79,9 +79,9 @@ jobs:
         python3 -m http.server 8000 --directory /tmp >/tmp/package_http.log 2>&1 &
         sleep 1
         mkdir -p "$HOME/.local/bin"
-        curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1
+        curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 0.35.3
         export PATH="$HOME/.local/bin:$PATH"
-        arduino-cli config init --overwrite --additional-urls "http://127.0.0.1:8000/package_index.json"
+        arduino-cli config init --additional-urls "http://127.0.0.1:8000/package_index.json"
         arduino-cli core update-index
         arduino-cli core install "uStepperSTM32Boards:stm32@${BASE_VERSION}"
         git clone --depth 1 https://github.com/uStepper/uStepperS32.git /tmp/uStepperS32
