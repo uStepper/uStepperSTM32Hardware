@@ -1,39 +1,24 @@
-name: STM32 Core Continuous Integration
+name: Board Package CI
+
 on:
   push:
     branches:
       - master
     paths-ignore:
-      - '*.json'
       - '**.md'
-      - keywords.txt
-      - CI/**
-      - '!CI/build/arduino-cli.py'
-      - '!CI/build/platformio-builder.py'
-      - '!CI/build/examples/**'
-      - tools/**
-      - '!tools/platformio-build.py'
+      - 'CI/**'
   pull_request:
     paths-ignore:
-      - '*.json'
       - '**.md'
-      - keywords.txt
-      - CI/**
-      - '!CI/build/arduino-cli.py'
-      - '!CI/build/platformio-builder.py'
-      - '!CI/build/examples/**'
-      - tools/**
-      - '!tools/platformio-build.py'
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
 jobs:
   astyle_check:
     runs-on: ubuntu-latest
     name: AStyle check
     steps:
-    # First of all, clone the repo using the checkout action.
     - name: Checkout
-      uses: actions/checkout@main
+      uses: actions/checkout@v4
 
     - name: Astyle check
       id: Astyle
@@ -42,20 +27,64 @@ jobs:
         astyle-definition: 'CI/astyle/.astylerc'
         ignore-path-list: 'CI/astyle/.astyleignore'
 
-    # Use the output from the `Astyle` step
     - name: Astyle Errors
       if: failure()
       run: |
         cat ${{ steps.Astyle.outputs.astyle-result }}
         exit 1
-  pio_build:
-    runs-on: ubuntu-latest
-    name: PlatformIO test
-    steps:
-      # First of all, clone the repo using the checkout action.
-    - name: Checkout
-      uses: actions/checkout@main
 
-    - name: PlatformIO
-      id: Compile
-      uses: ./.github/actions/pio-build
+  board_build:
+    runs-on: ubuntu-latest
+    name: Board package compilation
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Build local package and compile BareMinimum
+      shell: bash
+      run: |
+        set -euo pipefail
+        BASE_VERSION="$(tr -d ' \n\r\t' < VERSION)"
+        ROOT="uStepperSTM32Hardware-${BASE_VERSION}"
+        STAGE="$(mktemp -d)"
+        mkdir -p "${STAGE}/${ROOT}"
+        cp -R cores libraries system variants tools boards.txt keywords.txt platform.txt programmers.txt "${STAGE}/${ROOT}/"
+        chmod +x "${STAGE}/${ROOT}/system/extras/prebuild.sh"
+        TARBALL="/tmp/${ROOT}.tar.bz2"
+        tar -cjf "${TARBALL}" -C "${STAGE}" "${ROOT}"
+        python3 - "$TARBALL" "/tmp/package_index.json" <<'PY'
+        import hashlib
+        import json
+        import os
+        import sys
+        from pathlib import Path
+
+        tarball, out = sys.argv[1], sys.argv[2]
+        version = Path("VERSION").read_text().strip()
+        pkg = json.loads(Path("package.json").read_text())
+        package = pkg["packages"][0]
+        entry = dict(package["platforms"][0])
+        entry.update({
+            "version": version,
+            "url": Path(tarball).resolve().as_uri(),
+            "archiveFileName": os.path.basename(tarball),
+            "checksum": "SHA-256:" + hashlib.sha256(Path(tarball).read_bytes()).hexdigest(),
+            "size": str(os.path.getsize(tarball)),
+        })
+        package["platforms"] = [entry] + [
+            p for p in package["platforms"] if p["version"] != version
+        ]
+        Path(out).write_text(json.dumps(pkg, indent=2))
+        PY
+        curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/.local/bin" sh -s 1.5.1
+        export PATH="$HOME/.local/bin:$PATH"
+        arduino-cli config init --overwrite --additional-urls "file:///tmp/package_index.json"
+        arduino-cli core update-index
+        arduino-cli core install "uStepperSTM32Boards:stm32@${BASE_VERSION}"
+        mkdir -p /tmp/BareMinimum
+        cat > /tmp/BareMinimum/BareMinimum.ino <<'INO'
+        #include <Arduino.h>
+        void setup() { Serial.begin(115200); }
+        void loop() {}
+        INO
+        arduino-cli compile --fqbn 'uStepperSTM32Boards:stm32:uStepperSTM32:pnum=USTEPPER_S32,upload_method=hidMethod,usb=CDCgen,xserial=generic' /tmp/BareMinimum
